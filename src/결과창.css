@@ -1,0 +1,113 @@
+/* 결과창.css — Premium Result Screen */
+
+:root{
+  color-scheme: dark; /* 드롭다운/폼 컨트롤 다크 스킴 힌트 */
+  --bg1:#0f2027; --bg2:#203a43; --bg3:#2c5364;
+  --glass: rgba(255,255,255,.10);
+  --glass-border: rgba(255,255,255,.22);
+  --text-strong:#fff; --text-muted:rgba(255,255,255,.85);
+  --accent:#6ee7b7; --accent-2:#86efac; --ink:#0f172a;
+  --shadow-lg:0 24px 60px rgba(0,0,0,.36);
+  --shadow-md:0 12px 30px rgba(0,0,0,.26);
+  --shadow-sm:0 6px 16px rgba(0,0,0,.18);
+  --ring:0 0 0 3px rgba(110,231,183,.35);
+}
+
+/* 배경 & 기본 레이아웃 */
+.result-container{
+  min-height:100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center;
+  padding:28px;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2) 45%,var(--bg3));
+  background-attachment:fixed;
+  color:var(--text-strong);
+  font-family: ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+}
+
+/* 타이틀 */
+.result-title{
+  margin:0 0 14px 0;
+  font-size:clamp(28px,3.2vw,48px);
+  font-weight:800; line-height:1.12; letter-spacing:-.3px;
+  background:linear-gradient(90deg,#e3fdf5 0%,#ffe6fa 100%);
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent; /* 그라데이션 텍스트 */
+  text-shadow:0 2px 20px rgba(255,255,255,.12);
+}
+
+/* 설명/보조 텍스트가 있다면 */
+.result-container p{ color:var(--text-muted); }
+
+/* 차트 카드 (글래스) */
+.result-chart{
+  width:min(960px,92vw);
+  margin:26px 0 18px;
+  padding:20px;
+  border-radius:18px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  box-shadow:var(--shadow-md);
+}
+
+/* Recharts 색감 다크 톤으로 보정 */
+.result-chart .recharts-text{ fill:rgba(255,255,255,.85) !important; }
+.result-chart .recharts-cartesian-axis-tick text{ fill:rgba(255,255,255,.75) !important; }
+.result-chart .recharts-cartesian-grid-horizontal line,
+.result-chart .recharts-cartesian-grid-vertical line{ stroke:rgba(255,255,255,.18) !important; }
+
+/* 평균 배지 */
+.result-average{
+  margin-top:12px;
+  display:inline-block;
+  padding:10px 16px;
+  font-size:clamp(14px,1.6vw,18px);
+  font-weight:800;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--accent),var(--accent-2));
+  border-radius:999px;
+  box-shadow:var(--shadow-sm);
+}
+
+/* 버튼 영역 */
+.result-buttons{
+  display:flex; gap:14px; margin-top:26px; flex-wrap:wrap;
+}
+.result-buttons button{
+  padding:12px 22px;
+  font-size:clamp(14px,1.4vw,16px);
+  font-weight:800;
+  border:none; border-radius:14px;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--accent),var(--accent-2));
+  cursor:pointer;
+  box-shadow:var(--shadow-lg);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.result-buttons button:hover{
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:0 26px 60px rgba(110,231,183,.35);
+  filter:saturate(110%);
+}
+.result-buttons button:active{
+  transform: translateY(0) scale(.99);
+  box-shadow:var(--shadow-md);
+}
+
+/* 반응형 */
+@media (max-width:520px){
+  .result-container{ padding:18px; }
+  .result-chart{ padding:14px; border-radius:14px; }
+}
+
+/* 인쇄 시(화이트 배경/눈에 띄는 텍스트) */
+@media print{
+  .result-container{ background:#fff; color:#111; }
+  .result-title{ color:#111; background:none; -webkit-text-fill-color:initial; text-shadow:none; }
+  .result-chart{ background:#fff; border:1px solid #ddd; box-shadow:none; }
+  .result-average{ color:#111; background:#f2f2f2; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .result-buttons{ display:none; }
+}

@@ -1,0 +1,256 @@
+/* 프로젝트.css — Start Screen Premium Style */
+
+/* ---------- CSS 변수 (테마 컬러/쉐도우) ---------- */
+:root{
+  --bg-grad-1: #0f2027;
+  --bg-grad-2: #203a43;
+  --bg-grad-3: #2c5364;
+
+  color-scheme: dark; /* 폼 컨트롤(셀렉트 팝업 포함) 다크 스킴 힌트 */
+  --card-bg: rgba(255,255,255,0.12);
+  --card-border: rgba(255,255,255,0.25);
+
+  --txt-strong: #ffffff;
+  --txt-muted: rgba(255,255,255,0.85);
+
+  --btn-primary: #6ee7b7;   /* 민트 */
+  --btn-primary-ink: #0f172a;
+  --btn-primary-hover: #86efac;
+
+  --btn-neutral: rgba(255,255,255,0.18);
+  --btn-neutral-border: rgba(255,255,255,0.28);
+
+  --shadow-xl: 0 20px 40px rgba(0,0,0,0.35);
+  --shadow-md: 0 12px 24px rgba(0,0,0,0.25);
+  --shadow-sm: 0 6px 16px rgba(0,0,0,0.18);
+  --ring: 0 0 0 3px rgba(110,231,183,0.35);
+}
+
+/* ---------- 페이지 배경 ---------- */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2) 45%, var(--bg-grad-3));
+  background-attachment: fixed;
+  color: var(--txt-strong);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- 중앙 레이아웃 ---------- */
+.project-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* 수평 중앙 */
+  justify-content: center;   /* 수직 중앙 */
+  text-align: center;
+  padding: 24px;
+  gap: 24px;
+}
+
+/* 글래스 카드 느낌을 컨테이너 자체에 부여 (별도 박스 없이 적용) */
+.project-container {
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+}
+
+/* ---------- 타이틀 ---------- */
+.project-container h1 {
+  margin: 0 0 10px 0;
+  font-size: clamp(28px, 3.2vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #e3fdf5 0%, #ffe6fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent; /* 그라데이션 텍스트 */
+  text-shadow: 0 2px 20px rgba(255,255,255,0.12);
+}
+
+/* ---------- 설명/부제 ---------- */
+.project-container p {
+  margin: 0;
+  color: var(--txt-muted);
+  font-size: clamp(14px, 1.4vw, 16px);
+}
+
+/* ---------- 컨트롤 박스 (라벨 + 셀렉트) ---------- */
+.project-container .control-row{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.project-container label{
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--txt-strong);
+}
+
+/* 셀렉트(콤보박스) 하이엔드 스타일 */
+.project-container select{
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding: 10px 38px 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--btn-neutral-border);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08)),
+    rgba(255,255,255,0.06);
+  color: var(--txt-strong);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+
+/* 셀렉트 화살표 커스텀 */
+.project-container select{
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none !important;
+  padding-right: 14px;
+  background-repeat: no-repeat;
+  background-position:
+    right 14px center,
+    right 10px center,
+    right 18px center;
+  background-size:
+    6px 6px,
+    8px 8px,
+    8px 8px;
+  color: #fff;
+  background-color: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.28);
+}
+
+.project-container select:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.project-container select:focus{
+  outline: none;
+  border-color: var(--btn-primary);
+  box-shadow: var(--ring), var(--shadow-md);
+}
+
+.project-container select option{
+  background-color: #0f2530; /* 다크 배경 */
+  color: #ffffff;            /* 밝은 텍스트 */
+}
+
+/* 선택된 옵션/포커스된 옵션 톤 살짝 강조 */
+.project-container select option:checked{
+  background-color: #1b3a46;
+  color: #ffffff;
+}
+.project-container select:focus option:checked{
+  background-color: #1b3a46;
+}
+
+/* (가능한 브라우저에서) 호버 색상 */
+.project-container select option:hover{
+  background-color: #214553;
+  color: #ffffff;
+}
+
+/* ---------- 시작 버튼 ---------- */
+.start-button {
+  padding: 14px 28px;
+  font-size: clamp(16px, 1.6vw, 18px);
+  font-weight: 800;
+  border: none;
+  border-radius: 14px;
+  color: var(--btn-primary-ink);
+  background: linear-gradient(180deg, var(--btn-primary), var(--btn-primary-hover));
+  cursor: pointer;
+  box-shadow: var(--shadow-xl);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  will-change: transform, box-shadow, filter;
+}
+
+.start-button:hover{
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 26px 60px rgba(110,231,183,0.35);
+  filter: saturate(110%);
+}
+.start-button:active{
+  transform: translateY(0) scale(0.99);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- 돌아가기 버튼 ---------- */
+.back-button{
+  border: 1px solid var(--btn-neutral-border);
+  background: var(--btn-neutral);
+  color: var(--txt-strong);
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease;
+  box-shadow: var(--shadow-sm);
+}
+.back-button:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+  background: rgba(255,255,255,0.26);
+  border-color: rgba(255,255,255,0.45);
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 520px){
+  .project-container { padding: 18px; gap: 18px; }
+  .project-container .control-row{ width: 100%; justify-content: space-between; }
+}
+
+/* ---------- (측정 화면 공통 스타일 유지용) ---------- */
+.container { /* 기존 측정화면 중앙 정렬 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+/* 원형 버튼은 기존 디자인 유지(필요 시만 톤만 살짝 다운) */
+.button-green, .button-red{
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  margin: 20px;
+  transition: transform .2s ease, filter .2s ease;
+  box-shadow: var(--shadow-md);
+}
+.button-green{ background-color: #22c55e; }
+.button-red{ background-color: #ef4444; }
+.button-green:hover, .button-red:hover{ transform: scale(1.06); filter: brightness(1.05); }
+
+/* 오류창 살짝 톤 보정 */
+.error-box{
+  background-color: rgba(255, 224, 224, 0.8);
+  border: 1px solid rgba(255, 153, 153, 0.8);
+  color: #7f1d1d;
+  box-shadow: var(--shadow-md);
+  border-radius: 14px;
+  padding: 32px;
+  max-width: 520px;
+  margin: 80px auto;
+  animation: fadeIn .5s ease-in-out;
+}
+@keyframes fadeIn{
+  from{ opacity: 0; transform: translateY(8px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
